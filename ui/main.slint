@@ -1,0 +1,50 @@
+export component ClockWindow inherits Window {
+    width: 280phx;
+    height: 70phx;
+    background: transparent;
+    default-font-size: 10phx;
+    no-frame: true;
+    always-on-top: true;
+    title: "Uhr";
+
+    in-out property <string> time: "24:22:22";
+
+    ContextMenuArea {
+        width: 100%;
+        height: 100%;
+
+        close_timer := Timer {
+            interval: 1ms;
+            running: false;
+            triggered => { root.close(); }
+        }
+
+        Menu {
+            MenuItem {
+                title: "Close";
+                activated => { close_timer.start(); }
+            }
+        }
+
+        WindowMoveArea {
+            x: (root.width - self.width) / 2;
+            y: (root.height - self.height) / 2;
+            width: clock_text.preferred-width + 16phx;
+            height: clock_text.preferred-height + 16phx;
+
+            clock_text := Text {
+                x: 8phx;
+                y: 8phx;
+                text: root.time;
+                color: #ff6f32;
+                stroke: #08082b;
+                stroke-width: 2phx;
+                //stroke-style: TextStrokeStyle.center;
+                font-family: "RobotoMono Nerd Font";
+                font-size: 48phx;
+                font-weight: 900;
+                font-italic: true;
+            }
+        }
+    }
+}
